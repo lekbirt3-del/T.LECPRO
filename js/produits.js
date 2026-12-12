@@ -93,16 +93,31 @@ const PRODUITS = [
   },
   {
     id: "wordpress-site",
-    bientot: true, // pas encore en vente : contenu en préparation
     titre: "Créer son site avec WordPress",
     categorie: "Formation",
-    prix: 22.0,
+    prix: 5.0,
     couleur: "#5b3ea6",
     icone: "🌐",
+    portrait: true,
+    images: [
+      { src: "images/wordpress/1-couverture.jpg", legende: "Le guide complet : 13 chapitres, de l'installation à la mise en ligne" },
+      { src: "images/wordpress/2-exemple-de-site.jpg", legende: "Le type de site vitrine que vous apprendrez à créer (exemple fictif)" },
+      { src: "images/wordpress/3-installation.jpg", legende: "Installer WordPress pas à pas, en 10 minutes" },
+      { src: "images/wordpress/4-extensions.jpg", legende: "Les extensions indispensables, et seulement elles" },
+      { src: "images/wordpress/5-checklist.jpg", legende: "Bonus : la checklist de mise en ligne à imprimer" },
+      { src: "images/wordpress/6-sommaire.jpg", legende: "Le sommaire du guide" },
+    ],
     resume: "De l'installation à la mise en ligne : construisez un site professionnel sans coder.",
     description:
-      "Tout le parcours pour créer un site vitrine ou un blog avec WordPress : hébergement, thèmes, extensions, sécurité et référencement.",
-    contenu: ["110 pages au format PDF", "Liste des extensions recommandées", "Checklist de mise en ligne", "Mises à jour gratuites"],
+      "Une formation pas à pas pour créer vous-même un site vitrine professionnel avec WordPress, sans écrire une ligne de code. Choisir son nom de domaine et son hébergement, installer WordPress, construire ses pages avec l'éditeur de blocs, sécuriser, être trouvé sur Google et respecter les obligations légales : tout est expliqué simplement, avec des exemples concrets.",
+    contenu: [
+      "Guide PDF de 15 pages, 13 chapitres illustrés",
+      "Checklist de mise en ligne à imprimer (38 points)",
+      "Modèles de textes : accueil, à propos, contact, mentions légales, SEO",
+      "Planificateur Excel : plan des pages, calendrier en 3 semaines, carnet d'accès",
+      "Sécurité, sauvegardes, référencement et RGPD expliqués simplement",
+      "Pour débutants, aucune compétence technique requise",
+    ],
     fichier: "telechargements/wordpress-site.zip",
   },
 ];
