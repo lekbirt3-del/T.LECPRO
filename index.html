@@ -49,7 +49,7 @@
             <p>${echapper(p.resume)}</p>
             <div class="carte-pied">
               <strong class="prix">${prix(p.prix)}</strong>
-              <button class="bouton" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>
+              ${p.bientot ? `<span class="bientot">Bientôt disponible</span>` : `<button class="bouton" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>`}
             </div>
           </div>
         </article>`).join("");

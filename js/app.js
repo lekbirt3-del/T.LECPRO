@@ -6,7 +6,7 @@ const CLE_PANIER = "panier";
 function lirePanier() {
   try {
     const ids = JSON.parse(localStorage.getItem(CLE_PANIER)) || [];
-    return ids.filter((id) => trouverProduit(id));
+    return ids.filter((id) => trouverProduit(id) && !trouverProduit(id).bientot);
   } catch {
     return [];
   }
@@ -18,6 +18,7 @@ function enregistrerPanier(ids) {
 }
 
 function ajouterAuPanier(id) {
+  if (trouverProduit(id).bientot) return afficherToast("Bientôt disponible");
   const ids = lirePanier();
   if (!ids.includes(id)) ids.push(id); // produit numérique : 1 exemplaire suffit
   enregistrerPanier(ids);

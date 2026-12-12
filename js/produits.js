@@ -65,6 +65,7 @@ const PRODUITS = [
   },
   {
     id: "photoshop-debutant",
+    bientot: true, // pas encore en vente : contenu en préparation
     titre: "Photoshop pour débutants",
     categorie: "Logiciel",
     prix: 24.0,
@@ -78,6 +79,7 @@ const PRODUITS = [
   },
   {
     id: "marketing-digital",
+    bientot: true, // pas encore en vente : contenu en préparation
     titre: "Formation Marketing digital",
     categorie: "Formation",
     prix: 29.0,
@@ -91,6 +93,7 @@ const PRODUITS = [
   },
   {
     id: "wordpress-site",
+    bientot: true, // pas encore en vente : contenu en préparation
     titre: "Créer son site avec WordPress",
     categorie: "Formation",
     prix: 22.0,

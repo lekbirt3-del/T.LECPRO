@@ -45,11 +45,12 @@
             <p>${echapper(p.description)}</p>
             <h3>Ce que vous recevez</h3>
             <ul class="liste-contenu">${p.contenu.map((c) => `<li>${echapper(c)}</li>`).join("")}</ul>
-            <div class="actions">
+            ${p.bientot ? `<div class="actions"><span class="bientot">Bientôt disponible</span></div>
+            <p class="note">Ce produit est en préparation. Revenez bientôt !</p>` : `<div class="actions">
               <button class="bouton" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>
               <button class="bouton secondaire" onclick="ajouterAuPanier('${p.id}'); location.href='panier.html'">Acheter maintenant</button>
             </div>
-            <p class="note">📦 Fichier ZIP, téléchargeable immédiatement après le paiement PayPal.</p>
+            <p class="note">📦 Fichier ZIP, téléchargeable immédiatement après le paiement PayPal.</p>`}
           </div>
         </div>
         ${p.images && p.images.length ? `
