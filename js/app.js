@@ -22,7 +22,7 @@ function ajouterAuPanier(id) {
   const ids = lirePanier();
   if (!ids.includes(id)) ids.push(id); // produit numérique : 1 exemplaire suffit
   enregistrerPanier(ids);
-  afficherToast("Ajouté au panier");
+  afficherToast("Ajouté au panier", true);
 }
 
 function retirerDuPanier(id) {
@@ -56,7 +56,7 @@ function majCompteur() {
   }
 }
 
-function afficherToast(msg) {
+function afficherToast(msg, lienPanier) {
   let t = document.getElementById("toast");
   if (!t) {
     t = document.createElement("div");
@@ -65,9 +65,10 @@ function afficherToast(msg) {
     document.body.appendChild(t);
   }
   t.textContent = msg;
+  if (lienPanier) t.insertAdjacentHTML("beforeend", ` <a href="panier.html">Voir le panier →</a>`);
   t.classList.add("visible");
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("visible"), 2000);
+  t._timer = setTimeout(() => t.classList.remove("visible"), 3000);
 }
 
 function couverture(p) {
@@ -82,7 +83,35 @@ function couverture(p) {
   </div>`;
 }
 
+function miniature(p) {
+  return p.images && p.images.length
+    ? `<span class="mini" style="--c:${p.couleur}"><img src="${p.images[0].src}" alt=""></span>`
+    : `<span class="mini" style="--c:${p.couleur}">${p.icone}</span>`;
+}
+
+// Remplit les informations du vendeur ([data-v="champ"]) depuis CONFIG.vendeur.
+function remplirVendeur() {
+  const v = CONFIG.vendeur || {};
+  const libelles = { nom: "nom ou raison sociale", statut: "statut juridique", adresse: "adresse postale",
+    siret: "numéro SIRET", email: "e-mail de contact", telephone: "téléphone", tva: "mention TVA",
+    directeurPublication: "directeur de la publication", mediateur: "médiateur de la consommation" };
+  document.querySelectorAll("[data-v]").forEach((el) => {
+    const champ = el.dataset.v;
+    const val = (v[champ] || "").trim();
+    if (val) {
+      if (champ === "email") el.innerHTML = `<a href="mailto:${echapper(val)}">${echapper(val)}</a>`;
+      else el.textContent = val;
+    } else if (el.hasAttribute("data-facultatif")) {
+      const bloc = el.closest("[data-bloc]");
+      if (bloc) bloc.hidden = true;
+    } else {
+      el.innerHTML = `<mark class="a-completer">[À compléter : ${libelles[champ] || champ}]</mark>`;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  remplirVendeur();
   document.querySelectorAll("[data-nom-boutique]").forEach((el) => (el.textContent = CONFIG.nomBoutique));
   const annee = document.getElementById("annee");
   if (annee) annee.textContent = new Date().getFullYear();

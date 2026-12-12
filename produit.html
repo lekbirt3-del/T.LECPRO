@@ -4,25 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Produit · Savoir Numérique</title>
+  <meta name="description" content="Découvrez le contenu de ce produit numérique à télécharger : aperçus, détails et paiement sécurisé PayPal.">
+  <link rel="canonical" href="https://lekbirt3-del.github.io/T.LECPRO/produit.html">
+  <meta name="theme-color" content="#141a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Savoir Numérique">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Produit · Savoir Numérique">
+  <meta property="og:description" content="Découvrez le contenu de ce produit numérique à télécharger : aperçus, détails et paiement sécurisé PayPal.">
+  <meta property="og:url" content="https://lekbirt3-del.github.io/T.LECPRO/produit.html">
+  <meta property="og:image" content="https://lekbirt3-del.github.io/T.LECPRO/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé par PayPal</div>
   <header class="entete">
     <div class="conteneur entete-inner">
-      <a href="index.html" class="logo">📚 <span data-nom-boutique>Savoir Numérique</span></a>
-      <nav>
-        <a href="index.html">Catalogue</a>
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html#catalogue">Catalogue</a>
+        <a href="contact.html" class="masquer-mobile">Aide &amp; contact</a>
         <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
-  <main class="conteneur">
-    <a href="index.html" class="retour">← Retour au catalogue</a>
-    <div id="fiche"></div>
+  <main>
+    <div class="conteneur">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › <a href="index.html#catalogue">Catalogue</a> › <span id="ariane-titre"></span></nav>
+      <div id="fiche"></div>
+    </div>
   </main>
   <footer class="pied">
     <div class="conteneur">
-      <p>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span> · Paiement sécurisé par PayPal · Livraison immédiate par téléchargement</p>
+      <div class="pied-grille">
+        <div>
+          <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
+          <p>Des guides clairs et des outils prêts à l'emploi pour apprendre et gagner du temps, à prix doux.</p>
+          <div class="paiements" aria-label="Moyens de paiement acceptés"><span class="pp">Pay<i>Pal</i></span><span>VISA</span><span>Mastercard</span><span>CB</span></div>
+        </div>
+        <div>
+          <h4>Boutique</h4>
+          <ul>
+            <li><a href="index.html#catalogue">Tout le catalogue</a></li>
+            <li><a href="index.html?cat=Formation#catalogue">Formations</a></li>
+            <li><a href="index.html?cat=Logiciel#catalogue">Logiciels</a></li>
+            <li><a href="panier.html">Mon panier</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="contact.html#faq">Questions fréquentes</a></li>
+            <li><a href="contact.html#contact">Nous contacter</a></li>
+            <li><a href="index.html#comment">Comment ça marche</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Informations légales</h4>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">Conditions générales de vente</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <span>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span>. Tous droits réservés.</span>
+        <span>Paiement sécurisé par PayPal · Produits numériques livrés par téléchargement</span>
+      </div>
     </div>
   </footer>
   <script src="js/config.js"></script>
@@ -35,6 +91,17 @@
       fiche.innerHTML = `<p class="vide">Ce produit est introuvable. <a href="index.html">Voir le catalogue</a></p>`;
     } else {
       document.title = p.titre + " · " + CONFIG.nomBoutique;
+      document.querySelector('meta[name="description"]').content = p.resume;
+      document.querySelector('meta[property="og:title"]').content = p.titre;
+      document.querySelector('meta[property="og:description"]').content = p.resume;
+      if (p.images && p.images.length) document.querySelector('meta[property="og:image"]').content = new URL(p.images[0].src, location.href).href;
+      document.getElementById("ariane-titre").textContent = p.titre;
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.titre, description: p.resume,
+        image: (p.images || []).map((im) => new URL(im.src, location.href).href), category: p.categorie,
+        offers: { "@type": "Offer", price: p.prix.toFixed(2), priceCurrency: CONFIG.devise, availability: "https://schema.org/InStock", url: location.href } });
+      document.head.appendChild(ld);
       fiche.innerHTML = `
         <div class="fiche">
           ${couverture(p)}
@@ -43,14 +110,16 @@
             <h1>${echapper(p.titre)}</h1>
             <p class="prix grand">${prix(p.prix)}</p>
             <p>${echapper(p.description)}</p>
+            ${p.bientot ? `<div class="actions"><span class="bientot">Bientôt disponible</span></div>
+            <p class="note">Ce produit est en préparation. Revenez bientôt !</p>` : `<div class="encart-achat">
+              <div class="actions">
+                <button class="bouton grand" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>
+                <button class="bouton grand secondaire" onclick="ajouterAuPanier('${p.id}'); location.href='panier.html'">Acheter maintenant</button>
+              </div>
+              <div class="garanties"><span>🔒 Paiement sécurisé PayPal</span><span>⚡ Téléchargement immédiat</span><span>💳 PayPal ou carte bancaire</span><span>📦 Fichier ZIP à conserver</span></div>
+            </div>`}
             <h3>Ce que vous recevez</h3>
             <ul class="liste-contenu">${p.contenu.map((c) => `<li>${echapper(c)}</li>`).join("")}</ul>
-            ${p.bientot ? `<div class="actions"><span class="bientot">Bientôt disponible</span></div>
-            <p class="note">Ce produit est en préparation. Revenez bientôt !</p>` : `<div class="actions">
-              <button class="bouton" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>
-              <button class="bouton secondaire" onclick="ajouterAuPanier('${p.id}'); location.href='panier.html'">Acheter maintenant</button>
-            </div>
-            <p class="note">📦 Fichier ZIP, téléchargeable immédiatement après le paiement PayPal.</p>`}
           </div>
         </div>
         ${p.images && p.images.length ? `

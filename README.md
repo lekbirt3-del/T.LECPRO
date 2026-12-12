@@ -18,6 +18,9 @@ Site statique de vente d'e-books de formation, avec paiement PayPal et télécha
    l'adresse `paypalEmail` de `js/config.js` (le compte qui reçoit l'argent). Dans PayPal > Paramètres du compte >
    Paiements sur site web, activez le « Retour automatique » vers `https://lekbirt3-del.github.io/T.LECPRO/merci.html`.
 4. **Nom et devise** : également dans `js/config.js`.
+5. **Informations légales** : complétez le bloc `vendeur` de `js/config.js` (nom, statut, adresse, SIRET,
+   e-mail de contact de la boutique, médiateur de la consommation). Tant qu'un champ est vide, la mention
+   « À compléter » s'affiche en jaune sur les pages Mentions légales, CGV, Confidentialité et Contact.
 
 ## ⚠️ Limite importante : protection des téléchargements
 Le site est 100 % statique : les fichiers ZIP sont publics. Quelqu'un qui devine ou partage l'adresse

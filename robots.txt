@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /merci.html
+Sitemap: https://lekbirt3-del.github.io/T.LECPRO/sitemap.xml

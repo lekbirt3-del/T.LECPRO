@@ -4,25 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panier · Savoir Numérique</title>
+  <meta name="description" content="Votre panier : vérifiez votre commande et payez en toute sécurité avec PayPal.">
+  <link rel="canonical" href="https://lekbirt3-del.github.io/T.LECPRO/panier.html">
+  <meta name="theme-color" content="#141a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Savoir Numérique">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Panier · Savoir Numérique">
+  <meta property="og:description" content="Votre panier : vérifiez votre commande et payez en toute sécurité avec PayPal.">
+  <meta property="og:url" content="https://lekbirt3-del.github.io/T.LECPRO/panier.html">
+  <meta property="og:image" content="https://lekbirt3-del.github.io/T.LECPRO/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé par PayPal</div>
   <header class="entete">
     <div class="conteneur entete-inner">
-      <a href="index.html" class="logo">📚 <span data-nom-boutique>Savoir Numérique</span></a>
-      <nav>
-        <a href="index.html">Catalogue</a>
-        <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html#catalogue">Catalogue</a>
+        <a href="contact.html" class="masquer-mobile">Aide &amp; contact</a>
+        <a href="panier.html" class="lien-panier" aria-current="page">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
-  <main class="conteneur">
-    <h1>Votre panier</h1>
-    <div id="contenu-panier"></div>
+  <main>
+    <div class="conteneur">
+      <div class="titre-page"><h1>Votre panier</h1><p>Vérifiez votre commande puis réglez en toute sécurité.</p></div>
+      <div id="contenu-panier"></div>
+    </div>
   </main>
   <footer class="pied">
     <div class="conteneur">
-      <p>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span> · Paiement sécurisé par PayPal · Livraison immédiate par téléchargement</p>
+      <div class="pied-grille">
+        <div>
+          <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
+          <p>Des guides clairs et des outils prêts à l'emploi pour apprendre et gagner du temps, à prix doux.</p>
+          <div class="paiements" aria-label="Moyens de paiement acceptés"><span class="pp">Pay<i>Pal</i></span><span>VISA</span><span>Mastercard</span><span>CB</span></div>
+        </div>
+        <div>
+          <h4>Boutique</h4>
+          <ul>
+            <li><a href="index.html#catalogue">Tout le catalogue</a></li>
+            <li><a href="index.html?cat=Formation#catalogue">Formations</a></li>
+            <li><a href="index.html?cat=Logiciel#catalogue">Logiciels</a></li>
+            <li><a href="panier.html">Mon panier</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="contact.html#faq">Questions fréquentes</a></li>
+            <li><a href="contact.html#contact">Nous contacter</a></li>
+            <li><a href="index.html#comment">Comment ça marche</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Informations légales</h4>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">Conditions générales de vente</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <span>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span>. Tous droits réservés.</span>
+        <span>Paiement sécurisé par PayPal · Produits numériques livrés par téléchargement</span>
+      </div>
     </div>
   </footer>
   <script src="js/config.js"></script>
@@ -37,22 +93,42 @@
         return;
       }
       zone.innerHTML = `
+        <div class="panier-grille"><div>
         <ul class="lignes">${ids.map((id) => {
           const p = trouverProduit(id);
           return `<li class="ligne">
-            <span class="mini" style="--c:${p.couleur}">${p.icone}</span>
+            ${miniature(p)}
             <a href="produit.html?id=${p.id}" class="ligne-titre">${echapper(p.titre)}</a>
             <strong>${prix(p.prix)}</strong>
             <button class="lien-retirer" onclick="retirerDuPanier('${p.id}'); afficherPanier()" aria-label="Retirer ${echapper(p.titre)}">Retirer</button>
           </li>`;
         }).join("")}</ul>
-        <div class="total">Total : <strong>${prix(totalPanier())}</strong></div>
-        <div class="paiement">
-          <h2>Paiement</h2>
+        <a href="index.html#catalogue" class="retour">← Continuer mes achats</a>
+        </div>
+        <aside class="paiement">
+          <h2>Récapitulatif</h2>
+          <div class="total"><span>Total TTC</span><strong>${prix(totalPanier())}</strong></div>
+          <label class="case"><input type="checkbox" id="accord-cgv"> <span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a>.</span></label>
+          <label class="case"><input type="checkbox" id="accord-retractation"> <span>Je demande l'accès immédiat aux fichiers et je reconnais <b>renoncer à mon droit de rétractation</b> dès le début du téléchargement (article L221-28 du Code de la consommation).</span></label>
           <div id="paypal-boutons"></div>
+          <div id="paypal-verrou" class="verrou">Cochez les deux cases ci-dessus pour afficher le paiement.</div>
           <p id="paypal-message" class="note"></p>
-        </div>`;
-      chargerPayPal();
+          <div class="securise">🔒 Paiement sécurisé par PayPal · PayPal ou carte bancaire</div>
+        </aside></div>`;
+      const cases = [document.getElementById("accord-cgv"), document.getElementById("accord-retractation")];
+      cases.forEach((c) => c.addEventListener("change", majVerrou));
+      majVerrou();
+    }
+
+    function accordsDonnes() {
+      return ["accord-cgv", "accord-retractation"].every((id) => document.getElementById(id)?.checked);
+    }
+    function majVerrou() {
+      const ok = accordsDonnes();
+      document.getElementById("paypal-verrou").hidden = ok;
+      document.getElementById("paypal-boutons").hidden = !ok;
+      if (ok && !document.getElementById("paypal-boutons").childElementCount) chargerPayPal();
+      if (!ok) { document.getElementById("paypal-boutons").innerHTML = ""; document.getElementById("paypal-message").innerHTML = ""; }
     }
 
     let paypalCharge = false;
@@ -79,6 +155,7 @@
     }
 
     function rendreBoutons() {
+      document.getElementById("paypal-boutons").innerHTML = "";
       paypal.Buttons({
         style: { layout: "vertical", color: "gold", shape: "rect", label: "paypal" },
         createOrder: (data, actions) => actions.order.create({
@@ -138,7 +215,7 @@
     }
 
     function paiementReussi(commandeId) {
-      sessionStorage.setItem("commande", JSON.stringify({ id: commandeId, produits: lirePanier(), date: Date.now() }));
+      sessionStorage.setItem("commande", JSON.stringify({ id: commandeId, produits: lirePanier(), date: Date.now(), renonciationRetractation: true }));
       viderPanier();
       location.href = "merci.html";
     }
