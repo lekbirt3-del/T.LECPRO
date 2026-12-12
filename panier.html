@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier · Savoir Numérique</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-inner">
+      <a href="index.html" class="logo">📚 <span data-nom-boutique>Savoir Numérique</span></a>
+      <nav>
+        <a href="index.html">Catalogue</a>
+        <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="conteneur">
+    <h1>Votre panier</h1>
+    <div id="contenu-panier"></div>
+  </main>
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span> · Paiement sécurisé par PayPal · Livraison immédiate par téléchargement</p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function afficherPanier() {
+      const ids = lirePanier();
+      const zone = document.getElementById("contenu-panier");
+      if (ids.length === 0) {
+        zone.innerHTML = `<p class="vide">Votre panier est vide. <a href="index.html">Découvrir le catalogue</a></p>`;
+        return;
+      }
+      zone.innerHTML = `
+        <ul class="lignes">${ids.map((id) => {
+          const p = trouverProduit(id);
+          return `<li class="ligne">
+            <span class="mini" style="--c:${p.couleur}">${p.icone}</span>
+            <a href="produit.html?id=${p.id}" class="ligne-titre">${echapper(p.titre)}</a>
+            <strong>${prix(p.prix)}</strong>
+            <button class="lien-retirer" onclick="retirerDuPanier('${p.id}'); afficherPanier()" aria-label="Retirer ${echapper(p.titre)}">Retirer</button>
+          </li>`;
+        }).join("")}</ul>
+        <div class="total">Total : <strong>${prix(totalPanier())}</strong></div>
+        <div class="paiement">
+          <h2>Paiement</h2>
+          <div id="paypal-boutons"></div>
+          <p id="paypal-message" class="note"></p>
+        </div>`;
+      chargerPayPal();
+    }
+
+    let paypalCharge = false;
+    function chargerPayPal() {
+      const msg = document.getElementById("paypal-message");
+      const emailFictif = !CONFIG.paypalEmail || CONFIG.paypalEmail.endsWith("@exemple.com");
+      if (CONFIG.paypalClientId === "VOTRE_CLIENT_ID_PAYPAL" && !emailFictif) {
+        document.getElementById("paypal-boutons").innerHTML =
+          `<button class="bouton bouton-paypal" onclick="payerAvecPayPal()">Payer ${prix(totalPanier())} avec PayPal</button>`;
+        msg.textContent = "Vous serez redirigé vers PayPal (compte PayPal ou carte bancaire), puis ramené ici pour télécharger vos fichiers.";
+        return;
+      }
+      if (CONFIG.paypalClientId === "VOTRE_CLIENT_ID_PAYPAL") {
+        msg.innerHTML = `⚠️ Mode démonstration : aucun compte PayPal n'est encore configuré (fichier <code>js/config.js</code>).<br>
+          <button class="bouton" onclick="paiementReussi('DEMO-' + Date.now())">Simuler un paiement réussi</button>`;
+        return;
+      }
+      if (paypalCharge) return rendreBoutons();
+      const s = document.createElement("script");
+      s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(CONFIG.paypalClientId)}&currency=${CONFIG.devise}&locale=fr_FR`;
+      s.onload = () => { paypalCharge = true; rendreBoutons(); };
+      s.onerror = () => (msg.textContent = "Impossible de charger PayPal. Vérifiez votre connexion.");
+      document.head.appendChild(s);
+    }
+
+    function rendreBoutons() {
+      paypal.Buttons({
+        style: { layout: "vertical", color: "gold", shape: "rect", label: "paypal" },
+        createOrder: (data, actions) => actions.order.create({
+          purchase_units: [{
+            description: CONFIG.nomBoutique,
+            amount: {
+              currency_code: CONFIG.devise,
+              value: totalPanier().toFixed(2),
+              breakdown: { item_total: { currency_code: CONFIG.devise, value: totalPanier().toFixed(2) } },
+            },
+            items: lirePanier().map((id) => {
+              const p = trouverProduit(id);
+              return { name: p.titre, quantity: "1", category: "DIGITAL_GOODS",
+                       unit_amount: { currency_code: CONFIG.devise, value: p.prix.toFixed(2) } };
+            }),
+          }],
+          application_context: { shipping_preference: "NO_SHIPPING" },
+        }),
+        onApprove: (data, actions) => actions.order.capture().then((details) => {
+          if (details.status === "COMPLETED") paiementReussi(details.id);
+          else document.getElementById("paypal-message").textContent = "Le paiement n'a pas été finalisé.";
+        }),
+        onError: () => (document.getElementById("paypal-message").textContent =
+          "Une erreur est survenue pendant le paiement. Aucun montant n'a été débité."),
+      }).render("#paypal-boutons");
+    }
+
+    // Paiement PayPal Standard : formulaire envoyé à PayPal avec le contenu du panier.
+    function payerAvecPayPal() {
+      const ids = lirePanier();
+      if (!ids.length) return;
+      const ref = "CMD-" + Date.now();
+      sessionStorage.setItem("commande-en-attente", JSON.stringify({ id: ref, produits: ids, date: Date.now() }));
+      const champs = {
+        cmd: "_cart", upload: "1", business: CONFIG.paypalEmail, currency_code: CONFIG.devise,
+        charset: "utf-8", no_shipping: "1", lc: "FR", invoice: ref, rm: "1",
+        return: new URL("merci.html", location.href).href,
+        cancel_return: new URL("panier.html", location.href).href,
+      };
+      ids.forEach((id, i) => {
+        const p = trouverProduit(id);
+        champs["item_name_" + (i + 1)] = p.titre;
+        champs["item_number_" + (i + 1)] = p.id;
+        champs["amount_" + (i + 1)] = p.prix.toFixed(2);
+        champs["quantity_" + (i + 1)] = "1";
+      });
+      const form = document.createElement("form");
+      form.method = "post";
+      form.action = "https://www.paypal.com/cgi-bin/webscr";
+      Object.entries(champs).forEach(([k, v]) => {
+        const input = document.createElement("input");
+        input.type = "hidden"; input.name = k; input.value = v;
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      form.submit();
+    }
+
+    function paiementReussi(commandeId) {
+      sessionStorage.setItem("commande", JSON.stringify({ id: commandeId, produits: lirePanier(), date: Date.now() }));
+      viderPanier();
+      location.href = "merci.html";
+    }
+
+    sessionStorage.removeItem("commande-en-attente"); // paiement annulé ou abandonné
+    afficherPanier();
+  </script>
+</body>
+</html>

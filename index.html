@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savoir Numérique · E-books de formation</title>
+  <meta name="claude:search" content="Boutique en ligne d e-books de formation et de logiciels, avec catalogue filtrable, fiches produits, panier et paiement PayPal. Le client télécharge un fichier ZIP après l achat. Exemple de site statique en HTML, CSS et JavaScript.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-inner">
+      <a href="index.html" class="logo">📚 <span data-nom-boutique>Savoir Numérique</span></a>
+      <nav>
+        <a href="index.html">Catalogue</a>
+        <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="conteneur">
+    <section class="hero">
+      <h1>E-books pour apprendre les logiciels et vous former</h1>
+      <p>Des guides clairs et pratiques, à télécharger immédiatement après votre achat.</p>
+    </section>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie">
+      <button class="filtre actif" data-cat="">Tous</button>
+      <button class="filtre" data-cat="Formation">Formations</button>
+      <button class="filtre" data-cat="Logiciel">Logiciels</button>
+    </div>
+    <div class="grille" id="grille"></div>
+  </main>
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span> · Paiement sécurisé par PayPal · Livraison immédiate par téléchargement</p>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function afficherCatalogue(cat) {
+      const liste = PRODUITS.filter((p) => !cat || p.categorie === cat);
+      document.getElementById("grille").innerHTML = liste.map((p) => `
+        <article class="carte">
+          <a href="produit.html?id=${p.id}">${couverture(p)}</a>
+          <div class="carte-corps">
+            <span class="etiquette">${p.categorie}</span>
+            <h2><a href="produit.html?id=${p.id}">${echapper(p.titre)}</a></h2>
+            <p>${echapper(p.resume)}</p>
+            <div class="carte-pied">
+              <strong class="prix">${prix(p.prix)}</strong>
+              <button class="bouton" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+    document.getElementById("filtres").addEventListener("click", (e) => {
+      if (!e.target.dataset || e.target.dataset.cat === undefined) return;
+      document.querySelectorAll(".filtre").forEach((b) => b.classList.toggle("actif", b === e.target));
+      afficherCatalogue(e.target.dataset.cat);
+    });
+    afficherCatalogue("");
+  </script>
+</body>
+</html>
