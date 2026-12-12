@@ -150,6 +150,36 @@ const PRODUITS = [
     ],
     fichier: "telechargements/wordpress-site.zip",
   },
+  {
+    id: "bases-electricite",
+    titre: "Bases de l'électricité et normes en France",
+    categorie: "Formation",
+    prix: 5.0,
+    couleur: "#d9820b",
+    icone: "⚡",
+    portrait: true,
+    images: [
+      { src: "images/electricite/1-couverture.jpg", legende: "La formation complète : 13 chapitres, à jour de la NF C 15-100 (édition 2024)" },
+      { src: "images/electricite/2-aide-memoire.jpg", legende: "Bonus : l'aide-mémoire NF C 15-100 sur une page" },
+      { src: "images/electricite/3-tableau-electrique.jpg", legende: "Le tableau électrique et ses règles essentielles" },
+      { src: "images/electricite/4-salle-de-bain.jpg", legende: "La salle de bain : les volumes expliqués simplement" },
+      { src: "images/electricite/5-securite.jpg", legende: "La sécurité avant tout : travailler hors tension" },
+      { src: "images/electricite/6-checklist.jpg", legende: "Bonus : la checklist de conformité du logement (36 points)" },
+      { src: "images/electricite/7-sommaire.jpg", legende: "Le sommaire de la formation" },
+    ],
+    resume: "Comprendre une installation électrique, travailler en sécurité et connaître les règles de la NF C 15-100.",
+    description:
+      "Une formation claire pour comprendre l'électricité du bâtiment et les règles qui s'appliquent en France. Tension, courant et puissance, dangers et consignation, composants du tableau, mise à la terre, sections et calibres, prises par pièce, salle de bain, Consuel, diagnostic et habilitation : l'essentiel est expliqué simplement, à jour de la norme NF C 15-100 (édition 2024, obligatoire depuis le 1er septembre 2025). Support de formation et d'information : il ne remplace ni la norme officielle, ni une habilitation, ni l'intervention d'un électricien qualifié.",
+    contenu: [
+      "Guide PDF de 15 pages, 13 chapitres illustrés",
+      "Aide-mémoire NF C 15-100 sur une page",
+      "Checklist de conformité du logement à imprimer (36 points)",
+      "Calculateur Excel : loi d'Ohm, bilan de puissance, plan des circuits",
+      "Sécurité, consignation et habilitation expliquées simplement",
+      "Pour débutants, apprentis, artisans et propriétaires",
+    ],
+    fichier: "telechargements/bases-electricite.zip",
+  },
 ];
 
 function trouverProduit(id) {
