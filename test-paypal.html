@@ -21,4 +21,5 @@ s.onload = () => {
   } catch (e) { msg.textContent = "❌ " + e.message; }
 };
 document.head.appendChild(s);
+setTimeout(() => { if (!document.querySelector("#pp iframe")) msg.textContent = "❌ Aucun bouton PayPal après 15 secondes : ce code ne fonctionne pas avec la boutique."; }, 15000);
 </script></body></html>
