@@ -20,7 +20,7 @@ const CONFIG = {
   //  (par exemple contact@...), pas votre adresse personnelle.
   // ------------------------------------------------------------
   vendeur: {
-    nom: "",                 // nom et prénom, ou nom de l'entreprise
+    nom: "T.LEC PRO",        // nom et prénom, ou nom de l'entreprise
     statut: "",              // ex. : « Entrepreneur individuel (micro-entreprise) »
     adresse: "",             // adresse postale (siège ou domiciliation)
     siret: "",               // numéro SIRET
