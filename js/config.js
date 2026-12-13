@@ -21,13 +21,13 @@ const CONFIG = {
   // ------------------------------------------------------------
   vendeur: {
     nom: "T.LEC PRO",        // nom et prénom, ou nom de l'entreprise
-    statut: "",              // ex. : « Entrepreneur individuel (micro-entreprise) »
-    adresse: "",             // adresse postale (siège ou domiciliation)
-    siret: "",               // numéro SIRET
+    statut: "SAS",            // ex. : « Entrepreneur individuel (micro-entreprise) »
+    adresse: "47 rue Vivienne, 75002 Paris",           // adresse postale (siège ou domiciliation)
+    siret: "RCS Paris 109 492 512",           // numéro SIRET
     email: "",               // adresse e-mail de contact de la boutique
     telephone: "",           // facultatif
-    tva: "TVA non applicable, article 293 B du CGI", // à adapter si vous facturez la TVA
-    directeurPublication: "",// en général : vous-même
+    tva: "", // mention TVA : à compléter (n° de TVA intracommunautaire, ou « TVA non applicable, art. 293 B du CGI »)
+    directeurPublication: "le représentant légal de T.LEC PRO",// en général : vous-même
     mediateur: "",           // nom et site du médiateur de la consommation choisi
   },
 };
