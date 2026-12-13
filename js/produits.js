@@ -180,6 +180,37 @@ const PRODUITS = [
     ],
     fichier: "telechargements/bases-electricite.zip",
   },
+  {
+    id: "manuel-electricien-332-projets",
+    titre: "Manuel pratique de l'électricien : 332 projets de logements",
+    categorie: "Formation",
+    prix: 7.0,
+    couleur: "#1f2a44",
+    icone: "🏠",
+    portrait: true,
+    images: [
+      { src: "images/manuel-electricien/1-couverture.jpg", legende: "332 projets de logements prêts à calculer, chiffrer et réaliser" },
+      { src: "images/manuel-electricien/2-fiche-projet.jpg", legende: "Chaque projet : pièces, équipements, circuits, sections et différentiels" },
+      { src: "images/manuel-electricien/3-tableau-chiffrage.jpg", legende: "Le schéma du tableau, le bilan de puissance et le chiffrage HT/TTC" },
+      { src: "images/manuel-electricien/4-regles-par-piece.jpg", legende: "Les règles NF C 15-100 appliquées pièce par pièce" },
+      { src: "images/manuel-electricien/5-bilan-puissance.jpg", legende: "La méthode : bilan de puissance et choix de l'abonnement" },
+      { src: "images/manuel-electricien/6-index-332-projets.jpg", legende: "L'index des 332 projets avec leur budget et leur page" },
+      { src: "images/manuel-electricien/7-sommaire.jpg", legende: "Le sommaire du manuel" },
+    ],
+    resume: "332 projets d'appartements et de maisons, du studio au T7, en neuf et en rénovation : circuits, tableau, puissance et prix prêts à l'emploi.",
+    description:
+      "Un manuel de travail pour préparer une étude et un devis d'installation électrique en quelques minutes. Trouvez le projet le plus proche de votre chantier parmi 332 cas types (appartements du studio au T5, maisons de plain-pied du T2 au T6, maisons à étage du T3 au T7, en construction neuve ou en rénovation, avec radiateurs, pompe à chaleur ou gaz, et des options borne de recharge, climatisation, garage ou piscine). Chaque fiche de 2 pages donne l'équipement pièce par pièce, les circuits avec leur section et leur protection, la répartition sur les différentiels, le bilan de puissance, l'abonnement conseillé, le schéma du tableau, un chiffrage indicatif poste par poste et les étapes du chantier. Règles courantes de la NF C 15-100 (édition 2024) ; prix indicatifs 2026. Outil d'étude et de formation : il ne remplace ni la norme officielle ni l'intervention d'un électricien qualifié, et tout travail se fait hors tension.",
+    contenu: [
+      "Manuel PDF de 693 pages : 9 chapitres de méthode + 332 fiches projets",
+      "Pour chaque projet : pièces, circuits, différentiels, puissance, tableau, prix",
+      "Chiffrage HT/TTC poste par poste et temps de main-d'œuvre",
+      "Index des 332 projets avec budget et numéro de page",
+      "Calculateur Excel : votre propre logement, pièce par pièce",
+      "Bordereau de prix modifiable et liste filtrable des 332 projets",
+      "Fiche projet vierge et glossaire",
+    ],
+    fichier: "telechargements/manuel-electricien-332-projets.zip",
+  },
 ];
 
 function trouverProduit(id) {
