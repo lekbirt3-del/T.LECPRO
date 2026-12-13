@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+<title>Test PayPal · Savoir Numérique</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main><div class="conteneur etroit"><div class="titre-page"><h1>Test du nouveau code PayPal</h1>
+<p>Page de test non visible dans la boutique. Elle essaie le code PayPal « BAAYQ… » avec un paiement de 1,00 €.</p></div>
+<div class="paiement" style="position:static;max-width:480px"><h2>Paiement test : 1,00 €</h2><div id="pp"></div><p id="msg" class="note">Chargement de PayPal…</p></div></div></main>
+<script>
+const ID = "BAAYQKKhfpFcZ7q8dOHKOQCBsMS7h58bWpP2jnxdxgT2Wow8JEOXVndRbfEtdYQYQVLJ48Ak-6h8a15PqU";
+const msg = document.getElementById("msg");
+const s = document.createElement("script");
+s.src = "https://www.paypal.com/sdk/js?client-id=" + ID + "&currency=EUR&locale=fr_FR";
+s.onerror = () => msg.textContent = "❌ PayPal refuse ce code : il ne peut pas être utilisé par la boutique.";
+s.onload = () => {
+  try {
+    paypal.Buttons({
+      createOrder: (d, a) => a.order.create({ purchase_units: [{ description: "Test Savoir Numérique", amount: { currency_code: "EUR", value: "1.00" } }], application_context: { shipping_preference: "NO_SHIPPING" } }),
+      onApprove: (d, a) => a.order.capture().then((r) => msg.textContent = "✅ Paiement réussi (" + r.status + ", n° " + r.id + "). Ce code fonctionne !"),
+      onError: (e) => msg.textContent = "❌ Erreur PayPal : " + (e && e.message ? e.message.slice(0, 200) : e),
+    }).render("#pp").then(() => msg.textContent = "Les boutons s'affichent. Essayez « Carte de débit ou de crédit » avec une carte qui n'est PAS liée à votre compte PayPal.")
+      .catch((e) => msg.textContent = "❌ Les boutons ne s'affichent pas : " + (e && e.message ? e.message.slice(0, 200) : e));
+  } catch (e) { msg.textContent = "❌ " + e.message; }
+};
+document.head.appendChild(s);
+</script></body></html>
