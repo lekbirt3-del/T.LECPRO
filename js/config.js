@@ -24,7 +24,7 @@ const CONFIG = {
     statut: "SAS",            // ex. : « Entrepreneur individuel (micro-entreprise) »
     adresse: "47 rue Vivienne, 75002 Paris",           // adresse postale (siège ou domiciliation)
     siret: "RCS Paris 109 492 512",           // numéro SIRET
-    email: "",               // adresse e-mail de contact de la boutique
+    email: "kibir3@gmail.com",           // adresse e-mail de contact de la boutique
     telephone: "06 09 69 79 00",         // facultatif
     tva: "", // mention TVA : à compléter (n° de TVA intracommunautaire, ou « TVA non applicable, art. 293 B du CGI »)
     directeurPublication: "le représentant légal de T.LEC PRO",// en général : vous-même
