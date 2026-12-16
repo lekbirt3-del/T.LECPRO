@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produit · Savoir Numérique</title>
+  <meta name="description" content="Découvrez le contenu de ce produit numérique à télécharger : aperçus, détails et paiement sécurisé PayPal.">
+  <link rel="canonical" href="https://lekbirt3-del.github.io/T.LECPRO/boutique/produit.html">
+  <meta name="theme-color" content="#141a2b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Savoir Numérique">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Produit · Savoir Numérique">
+  <meta property="og:description" content="Découvrez le contenu de ce produit numérique à télécharger : aperçus, détails et paiement sécurisé PayPal.">
+  <meta property="og:url" content="https://lekbirt3-del.github.io/T.LECPRO/boutique/produit.html">
+  <meta property="og:image" content="https://lekbirt3-del.github.io/T.LECPRO/boutique/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé (carte ou PayPal)</div>
+  <header class="entete">
+    <div class="conteneur entete-inner">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="index.html#catalogue">Catalogue</a>
+        <a href="contact.html" class="masquer-mobile">Aide &amp; contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="conteneur">
+      <nav class="ariane" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › <a href="index.html#catalogue">Catalogue</a> › <span id="ariane-titre"></span></nav>
+      <div id="fiche"></div>
+    </div>
+  </main>
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
+          <p>Des guides clairs et des outils prêts à l'emploi pour apprendre et gagner du temps, à prix doux.</p>
+          <div class="paiements" aria-label="Moyens de paiement acceptés"><span class="pp">Pay<i>Pal</i></span><span>VISA</span><span>Mastercard</span><span>CB</span></div>
+        </div>
+        <div>
+          <h4>Boutique</h4>
+          <ul>
+            <li><a href="index.html#catalogue">Tout le catalogue</a></li>
+            <li><a href="index.html?cat=Formation#catalogue">Formations</a></li>
+            <li><a href="index.html?cat=Logiciel#catalogue">Logiciels</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="contact.html#faq">Questions fréquentes</a></li>
+            <li><a href="contact.html#contact">Nous contacter</a></li>
+            <li><a href="index.html#comment">Comment ça marche</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Informations légales</h4>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">Conditions générales de vente</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <span>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span>. Tous droits réservés.</span>
+        <span>Paiement sécurisé par carte bancaire ou PayPal · Produits numériques livrés par téléchargement</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/produits.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const p = trouverProduit(new URLSearchParams(location.search).get("id"));
+    const fiche = document.getElementById("fiche");
+    if (!p) {
+      fiche.innerHTML = `<p class="vide">Ce produit est introuvable. <a href="index.html">Voir le catalogue</a></p>`;
+    } else {
+      document.title = p.titre + " · " + CONFIG.nomBoutique;
+      document.querySelector('meta[name="description"]').content = p.resume;
+      document.querySelector('meta[property="og:title"]').content = p.titre;
+      document.querySelector('meta[property="og:description"]').content = p.resume;
+      if (p.images && p.images.length) document.querySelector('meta[property="og:image"]').content = new URL(p.images[0].src, location.href).href;
+      document.getElementById("ariane-titre").textContent = p.titre;
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.titre, description: p.resume,
+        image: (p.images || []).map((im) => new URL(im.src, location.href).href), category: p.categorie,
+        offers: { "@type": "Offer", price: p.prix.toFixed(2), priceCurrency: CONFIG.devise, availability: disponible(p) ? "https://schema.org/InStock" : "https://schema.org/PreOrder", url: location.href } });
+      document.head.appendChild(ld);
+      fiche.innerHTML = `
+        <div class="fiche">
+          ${couverture(p)}
+          <div>
+            <span class="etiquette">${p.categorie}</span>
+            <h1>${echapper(p.titre)}</h1>
+            <p class="prix grand">${prix(p.prix)}</p>
+            <p>${echapper(p.description)}</p>
+            ${!disponible(p) ? `<div class="actions"><span class="bientot">Bientôt disponible</span></div>
+            <p class="note">Ce produit est en préparation. Revenez bientôt !</p>` : `<div class="encart-achat">
+              <label class="case"><input type="checkbox" id="accord-cgv"> <span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a>.</span></label>
+              <label class="case"><input type="checkbox" id="accord-retractation"> <span>Je demande l'accès immédiat aux fichiers et je reconnais <b>renoncer à mon droit de rétractation</b> dès le début du téléchargement (article L221-28 du Code de la consommation).</span></label>
+              <div class="actions">
+                <a id="bouton-achat" class="bouton grand" href="${echapper(p.lienAchat)}" rel="noopener" aria-disabled="true">Acheter pour ${prix(p.prix)} →</a>
+              </div>
+              <p id="verrou-achat" class="note">Cochez les deux cases pour accéder au paiement sécurisé.</p>
+              <div class="garanties"><span>🔒 Paiement sécurisé</span><span>💳 Carte bancaire ou PayPal</span><span>⚡ Lien de téléchargement immédiat</span><span>✉️ Lien aussi envoyé par e-mail</span></div>
+            </div>`}
+            <h3>Ce que vous recevez</h3>
+            <ul class="liste-contenu">${p.contenu.map((c) => `<li>${echapper(c)}</li>`).join("")}</ul>
+          </div>
+        </div>
+        ${p.images && p.images.length ? `
+        <section class="galerie">
+          <h2>Aperçu</h2>
+          <figure class="galerie-principale">
+            <img id="img-principale" src="${p.images[0].src}" alt="${echapper(p.images[0].legende)}">
+            <figcaption id="legende">${echapper(p.images[0].legende)}</figcaption>
+          </figure>
+          <div class="vignettes">${p.images.map((im, i) => `
+            <button class="vignette${i === 0 ? " active" : ""}" data-i="${i}" aria-label="${echapper(im.legende)}">
+              <img src="${im.src}" alt="" loading="lazy">
+            </button>`).join("")}
+          </div>
+        </section>
+        <dialog id="zoom"><img alt=""><button class="fermer" aria-label="Fermer">✕</button></dialog>` : ""}`;
+      const achat = document.getElementById("bouton-achat");
+      if (achat) {
+        const cases = ["accord-cgv", "accord-retractation"].map((id) => document.getElementById(id));
+        const maj = () => {
+          const ok = cases.every((c) => c.checked);
+          achat.setAttribute("aria-disabled", ok ? "false" : "true");
+          achat.classList.toggle("inactif", !ok);
+          document.getElementById("verrou-achat").hidden = ok;
+        };
+        cases.forEach((c) => c.addEventListener("change", maj));
+        achat.addEventListener("click", (e) => { if (achat.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+        maj();
+      }
+      if (p.images && p.images.length) {
+        const principale = document.getElementById("img-principale");
+        const zoom = document.getElementById("zoom");
+        document.querySelector(".vignettes").addEventListener("click", (e) => {
+          const b = e.target.closest(".vignette");
+          if (!b) return;
+          const im = p.images[b.dataset.i];
+          principale.src = im.src;
+          principale.alt = im.legende;
+          document.getElementById("legende").textContent = im.legende;
+          document.querySelectorAll(".vignette").forEach((v) => v.classList.toggle("active", v === b));
+        });
+        principale.addEventListener("click", () => {
+          zoom.querySelector("img").src = principale.src;
+          zoom.showModal();
+        });
+        zoom.addEventListener("click", () => zoom.close());
+      }
+    }
+  </script>
+</body>
+</html>
