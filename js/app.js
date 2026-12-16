@@ -1,40 +1,9 @@
 // ============================================================
-//  Fonctions communes : panier (localStorage), en-tête, formats
+//  Fonctions communes : formats, vendeur, en-tête
 // ============================================================
-const CLE_PANIER = "panier";
-
-function lirePanier() {
-  try {
-    const ids = JSON.parse(localStorage.getItem(CLE_PANIER)) || [];
-    return ids.filter((id) => trouverProduit(id) && !trouverProduit(id).bientot);
-  } catch {
-    return [];
-  }
-}
-
-function enregistrerPanier(ids) {
-  localStorage.setItem(CLE_PANIER, JSON.stringify(ids));
-  majCompteur();
-}
-
-function ajouterAuPanier(id) {
-  if (trouverProduit(id).bientot) return afficherToast("Bientôt disponible");
-  const ids = lirePanier();
-  if (!ids.includes(id)) ids.push(id); // produit numérique : 1 exemplaire suffit
-  enregistrerPanier(ids);
-  afficherToast("Ajouté au panier", true);
-}
-
-function retirerDuPanier(id) {
-  enregistrerPanier(lirePanier().filter((x) => x !== id));
-}
-
-function viderPanier() {
-  enregistrerPanier([]);
-}
-
-function totalPanier() {
-  return lirePanier().reduce((s, id) => s + trouverProduit(id).prix, 0);
+// Un produit est achetable quand son lien de paiement (Payhip, Gumroad…) est renseigné.
+function disponible(p) {
+  return !p.bientot && /^https:\/\//.test(p.lienAchat || "");
 }
 
 function prix(n) {
@@ -47,16 +16,7 @@ function echapper(t) {
   return d.innerHTML;
 }
 
-function majCompteur() {
-  const el = document.getElementById("compteur-panier");
-  if (el) {
-    const n = lirePanier().length;
-    el.textContent = n;
-    el.hidden = n === 0;
-  }
-}
-
-function afficherToast(msg, lienPanier) {
+function afficherToast(msg) {
   let t = document.getElementById("toast");
   if (!t) {
     t = document.createElement("div");
@@ -65,7 +25,6 @@ function afficherToast(msg, lienPanier) {
     document.body.appendChild(t);
   }
   t.textContent = msg;
-  if (lienPanier) t.insertAdjacentHTML("beforeend", ` <a href="panier.html">Voir le panier →</a>`);
   t.classList.add("visible");
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.remove("visible"), 3000);
@@ -113,7 +72,7 @@ function remplirVendeur() {
 document.addEventListener("DOMContentLoaded", () => {
   remplirVendeur();
   document.querySelectorAll("[data-nom-boutique]").forEach((el) => (el.textContent = CONFIG.nomBoutique));
+  document.querySelectorAll("[data-plateforme]").forEach((el) => (el.textContent = CONFIG.plateforme || "notre prestataire"));
   const annee = document.getElementById("annee");
   if (annee) annee.textContent = new Date().getFullYear();
-  majCompteur();
 });

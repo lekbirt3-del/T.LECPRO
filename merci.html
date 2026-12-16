@@ -25,20 +25,25 @@
   <meta name="robots" content="noindex">
 </head>
 <body>
-  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé par PayPal</div>
+  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé (carte ou PayPal)</div>
   <header class="entete">
     <div class="conteneur entete-inner">
       <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
       <nav aria-label="Navigation principale">
         <a href="index.html#catalogue">Catalogue</a>
         <a href="contact.html" class="masquer-mobile">Aide &amp; contact</a>
-        <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
   <main>
     <div class="conteneur">
-      <div id="merci"></div>
+      <section class="merci">
+        <div class="merci-icone">✓</div>
+        <h1>Merci pour votre achat !</h1>
+        <p>Votre lien de téléchargement s'est affiché à la fin du paiement et vous a aussi été envoyé par e-mail, avec votre reçu.</p>
+        <p class="note">Pensez à vérifier vos courriers indésirables. Un souci ? <a href="contact.html#contact">Contactez-nous</a> en indiquant l'adresse e-mail utilisée pour l'achat.</p>
+        <p><a href="index.html#catalogue" class="bouton">Retour au catalogue</a></p>
+      </section>
     </div>
   </main>
   <footer class="pied">
@@ -55,7 +60,6 @@
             <li><a href="index.html#catalogue">Tout le catalogue</a></li>
             <li><a href="index.html?cat=Formation#catalogue">Formations</a></li>
             <li><a href="index.html?cat=Logiciel#catalogue">Logiciels</a></li>
-            <li><a href="panier.html">Mon panier</a></li>
           </ul>
         </div>
         <div>
@@ -77,48 +81,12 @@
       </div>
       <div class="pied-bas">
         <span>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span>. Tous droits réservés.</span>
-        <span>Paiement sécurisé par PayPal · Produits numériques livrés par téléchargement</span>
+        <span>Paiement sécurisé par carte bancaire ou PayPal · Produits numériques livrés par téléchargement</span>
       </div>
     </div>
   </footer>
   <script src="js/config.js"></script>
   <script src="js/produits.js"></script>
   <script src="js/app.js"></script>
-  <script>
-    const zone = document.getElementById("merci");
-    let commande = null;
-    try {
-      // Retour depuis PayPal Standard : on valide la commande mise en attente.
-      const attente = sessionStorage.getItem("commande-en-attente");
-      if (attente) {
-        sessionStorage.setItem("commande", attente);
-        sessionStorage.removeItem("commande-en-attente");
-        viderPanier();
-      }
-      commande = JSON.parse(sessionStorage.getItem("commande"));
-    } catch {}
-    if (!commande || !commande.produits || !commande.produits.length) {
-      zone.innerHTML = `<p class="vide">Aucune commande récente trouvée. <a href="index.html">Retour au catalogue</a></p>`;
-    } else {
-      zone.innerHTML = `
-        <section class="merci">
-          <div class="merci-icone">✓</div>
-          <h1>Merci pour votre achat !</h1>
-          <p>Commande n° <code>${echapper(commande.id)}</code>. Vous recevrez aussi un reçu PayPal par e-mail.</p>
-          <p class="note">Vous avez demandé l'accès immédiat à vos fichiers et renoncé à votre droit de rétractation (article L221-28 du Code de la consommation, voir nos <a href="cgv.html">CGV</a>).</p>
-          <h2>Vos téléchargements</h2>
-          <ul class="lignes">${commande.produits.map((id) => {
-            const p = trouverProduit(id);
-            if (!p) return "";
-            return `<li class="ligne">
-              ${miniature(p)}
-              <span class="ligne-titre">${echapper(p.titre)}</span>
-              <a class="bouton" href="${p.fichier}" download>⬇ Télécharger le ZIP</a>
-            </li>`;
-          }).join("")}</ul>
-          <p class="note">Conseil : téléchargez vos fichiers maintenant et conservez-les, cette page n'est disponible que pendant votre visite.<br>Un souci de téléchargement ? <a href="contact.html#contact">Contactez-nous</a> en indiquant votre numéro de commande.</p>
-        </section>`;
-    }
-  </script>
 </body>
 </html>

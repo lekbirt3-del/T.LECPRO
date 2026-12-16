@@ -24,14 +24,13 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé par PayPal</div>
+  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé (carte ou PayPal)</div>
   <header class="entete">
     <div class="conteneur entete-inner">
       <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
       <nav aria-label="Navigation principale">
         <a href="index.html#catalogue">Catalogue</a>
         <a href="contact.html" class="masquer-mobile">Aide &amp; contact</a>
-        <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
@@ -55,7 +54,6 @@
             <li><a href="index.html#catalogue">Tout le catalogue</a></li>
             <li><a href="index.html?cat=Formation#catalogue">Formations</a></li>
             <li><a href="index.html?cat=Logiciel#catalogue">Logiciels</a></li>
-            <li><a href="panier.html">Mon panier</a></li>
           </ul>
         </div>
         <div>
@@ -77,7 +75,7 @@
       </div>
       <div class="pied-bas">
         <span>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span>. Tous droits réservés.</span>
-        <span>Paiement sécurisé par PayPal · Produits numériques livrés par téléchargement</span>
+        <span>Paiement sécurisé par carte bancaire ou PayPal · Produits numériques livrés par téléchargement</span>
       </div>
     </div>
   </footer>
@@ -100,7 +98,7 @@
       ld.type = "application/ld+json";
       ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.titre, description: p.resume,
         image: (p.images || []).map((im) => new URL(im.src, location.href).href), category: p.categorie,
-        offers: { "@type": "Offer", price: p.prix.toFixed(2), priceCurrency: CONFIG.devise, availability: "https://schema.org/InStock", url: location.href } });
+        offers: { "@type": "Offer", price: p.prix.toFixed(2), priceCurrency: CONFIG.devise, availability: disponible(p) ? "https://schema.org/InStock" : "https://schema.org/PreOrder", url: location.href } });
       document.head.appendChild(ld);
       fiche.innerHTML = `
         <div class="fiche">
@@ -110,13 +108,15 @@
             <h1>${echapper(p.titre)}</h1>
             <p class="prix grand">${prix(p.prix)}</p>
             <p>${echapper(p.description)}</p>
-            ${p.bientot ? `<div class="actions"><span class="bientot">Bientôt disponible</span></div>
+            ${!disponible(p) ? `<div class="actions"><span class="bientot">Bientôt disponible</span></div>
             <p class="note">Ce produit est en préparation. Revenez bientôt !</p>` : `<div class="encart-achat">
+              <label class="case"><input type="checkbox" id="accord-cgv"> <span>J'ai lu et j'accepte les <a href="cgv.html" target="_blank">conditions générales de vente</a>.</span></label>
+              <label class="case"><input type="checkbox" id="accord-retractation"> <span>Je demande l'accès immédiat aux fichiers et je reconnais <b>renoncer à mon droit de rétractation</b> dès le début du téléchargement (article L221-28 du Code de la consommation).</span></label>
               <div class="actions">
-                <button class="bouton grand" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>
-                <button class="bouton grand secondaire" onclick="ajouterAuPanier('${p.id}'); location.href='panier.html'">Acheter maintenant</button>
+                <a id="bouton-achat" class="bouton grand" href="${echapper(p.lienAchat)}" rel="noopener" aria-disabled="true">Acheter pour ${prix(p.prix)} →</a>
               </div>
-              <div class="garanties"><span>🔒 Paiement sécurisé PayPal</span><span>⚡ Téléchargement immédiat</span><span>💳 PayPal ou carte bancaire</span><span>📦 Fichier ZIP à conserver</span></div>
+              <p id="verrou-achat" class="note">Cochez les deux cases pour accéder au paiement sécurisé.</p>
+              <div class="garanties"><span>🔒 Paiement sécurisé</span><span>💳 Carte bancaire ou PayPal</span><span>⚡ Lien de téléchargement immédiat</span><span>✉️ Lien aussi envoyé par e-mail</span></div>
             </div>`}
             <h3>Ce que vous recevez</h3>
             <ul class="liste-contenu">${p.contenu.map((c) => `<li>${echapper(c)}</li>`).join("")}</ul>
@@ -136,6 +136,19 @@
           </div>
         </section>
         <dialog id="zoom"><img alt=""><button class="fermer" aria-label="Fermer">✕</button></dialog>` : ""}`;
+      const achat = document.getElementById("bouton-achat");
+      if (achat) {
+        const cases = ["accord-cgv", "accord-retractation"].map((id) => document.getElementById(id));
+        const maj = () => {
+          const ok = cases.every((c) => c.checked);
+          achat.setAttribute("aria-disabled", ok ? "false" : "true");
+          achat.classList.toggle("inactif", !ok);
+          document.getElementById("verrou-achat").hidden = ok;
+        };
+        cases.forEach((c) => c.addEventListener("change", maj));
+        achat.addEventListener("click", (e) => { if (achat.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+        maj();
+      }
       if (p.images && p.images.length) {
         const principale = document.getElementById("img-principale");
         const zoom = document.getElementById("zoom");

@@ -248,3 +248,7 @@ mark.a-completer { background: #fff1c2; color: #7a5600; border: 1px dashed #d9a4
   .garanties { grid-template-columns: 1fr; }
   .appel { padding: 1.6rem; }
 }
+
+/* Bouton d'achat verrouillé tant que les cases ne sont pas cochées */
+.bouton.inactif { opacity: .45; cursor: not-allowed; }
+.encart-achat .case { display: flex; gap: .5rem; align-items: flex-start; margin: .4rem 0; font-size: .92rem; }

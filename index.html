@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Savoir Numérique · Formations et logiciels à télécharger</title>
-  <meta name="description" content="Guides PDF, formations et logiciels à télécharger dès 5 € : Excel, WordPress, Photoshop, marketing digital, électricité, devis et factures. Paiement sécurisé PayPal, accès immédiat.">
+  <meta name="description" content="Guides PDF, formations et logiciels à télécharger dès 5 € : Excel, WordPress, Photoshop, marketing digital, électricité, devis et factures. Paiement sécurisé par carte ou PayPal, accès immédiat.">
   <link rel="canonical" href="https://lekbirt3-del.github.io/T.LECPRO/">
   <meta name="theme-color" content="#141a2b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Savoir Numérique">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Savoir Numérique · Formations et logiciels à télécharger">
-  <meta property="og:description" content="Guides PDF, formations et logiciels à télécharger dès 5 € : Excel, WordPress, Photoshop, marketing digital, électricité, devis et factures. Paiement sécurisé PayPal, accès immédiat.">
+  <meta property="og:description" content="Guides PDF, formations et logiciels à télécharger dès 5 € : Excel, WordPress, Photoshop, marketing digital, électricité, devis et factures. Paiement sécurisé par carte ou PayPal, accès immédiat.">
   <meta property="og:url" content="https://lekbirt3-del.github.io/T.LECPRO/">
   <meta property="og:image" content="https://lekbirt3-del.github.io/T.LECPRO/images/partage.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,14 +24,13 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé par PayPal</div>
+  <div class="bandeau">⚡ <b>Téléchargement immédiat</b> après paiement · Paiement 100 % sécurisé (carte ou PayPal)</div>
   <header class="entete">
     <div class="conteneur entete-inner">
       <a href="index.html" class="logo"><img src="images/logo.svg" alt="" width="36" height="36"><span><span data-nom-boutique>Savoir Numérique</span><small>Formations &amp; logiciels à télécharger</small></span></a>
       <nav aria-label="Navigation principale">
         <a href="index.html#catalogue">Catalogue</a>
         <a href="contact.html" class="masquer-mobile">Aide &amp; contact</a>
-        <a href="panier.html" class="lien-panier">🛒 Panier <span id="compteur-panier" class="badge" hidden>0</span></a>
       </nav>
     </div>
   </header>
@@ -57,8 +56,8 @@
     </section>
     <div class="conteneur">
       <div class="reassurance">
-        <div><span class="ico">🔒</span><p style="margin:0"><b>Paiement sécurisé</b><span>PayPal ou carte bancaire, sans créer de compte.</span></p></div>
-        <div><span class="ico">⚡</span><p style="margin:0"><b>Téléchargement immédiat</b><span>Vos fichiers juste après le paiement.</span></p></div>
+        <div><span class="ico">🔒</span><p style="margin:0"><b>Paiement sécurisé</b><span>Carte bancaire ou PayPal, sans créer de compte.</span></p></div>
+        <div><span class="ico">⚡</span><p style="margin:0"><b>Téléchargement immédiat</b><span>Votre lien de téléchargement juste après le paiement, et par e-mail.</span></p></div>
         <div><span class="ico">📦</span><p style="margin:0"><b>Contenu complet</b><span>Guide PDF + annexes et modèles.</span></p></div>
         <div><span class="ico">💬</span><p style="margin:0"><b>Une question ?</b><span>Nous répondons sous 48 h ouvrées.</span></p></div>
       </div>
@@ -79,8 +78,8 @@
         <div class="section-titre"><div><span class="etiquette">Simple et rapide</span><h2>Comment ça marche ?</h2></div></div>
         <div class="etapes-achat">
           <div><h3>Choisissez</h3><p>Parcourez le catalogue et consultez les aperçus de chaque produit.</p></div>
-          <div><h3>Payez en toute sécurité</h3><p>Réglez avec PayPal ou votre carte bancaire. Aucun compte à créer.</p></div>
-          <div><h3>Téléchargez</h3><p>Vos fichiers ZIP sont disponibles immédiatement, à conserver sur votre ordinateur.</p></div>
+          <div><h3>Payez en toute sécurité</h3><p>Réglez par carte bancaire ou PayPal sur notre page de paiement sécurisée. Aucun compte à créer.</p></div>
+          <div><h3>Téléchargez</h3><p>Vous recevez aussitôt votre lien de téléchargement, aussi envoyé par e-mail. Conservez vos fichiers sur votre ordinateur.</p></div>
         </div>
       </section>
 
@@ -104,7 +103,6 @@
             <li><a href="index.html#catalogue">Tout le catalogue</a></li>
             <li><a href="index.html?cat=Formation#catalogue">Formations</a></li>
             <li><a href="index.html?cat=Logiciel#catalogue">Logiciels</a></li>
-            <li><a href="panier.html">Mon panier</a></li>
           </ul>
         </div>
         <div>
@@ -126,7 +124,7 @@
       </div>
       <div class="pied-bas">
         <span>© <span id="annee"></span> <span data-nom-boutique>Savoir Numérique</span>. Tous droits réservés.</span>
-        <span>Paiement sécurisé par PayPal · Produits numériques livrés par téléchargement</span>
+        <span>Paiement sécurisé par carte bancaire ou PayPal · Produits numériques livrés par téléchargement</span>
       </div>
     </div>
   </footer>
@@ -145,7 +143,7 @@
             <p>${echapper(p.resume)}</p>
             <div class="carte-pied">
               <strong class="prix">${prix(p.prix)}</strong>
-              ${p.bientot ? `<span class="bientot">Bientôt disponible</span>` : `<button class="bouton" onclick="ajouterAuPanier('${p.id}')">Ajouter au panier</button>`}
+              ${disponible(p) ? `<a class="bouton" href="produit.html?id=${p.id}">Voir et acheter</a>` : `<span class="bientot">Bientôt disponible</span>`}
             </div>
           </div>
         </article>`).join("");

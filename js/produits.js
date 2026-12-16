@@ -1,8 +1,12 @@
 // ============================================================
 //  CATALOGUE — modifiez ici vos produits.
 //  id       : identifiant unique (utilisé dans l'URL)
-//  prix     : en euros (nombre)
-//  fichier  : chemin du ZIP livré après paiement
+//  prix      : en euros (nombre), le même que sur la plateforme
+//  lienAchat : lien de la page du produit sur Payhip (ou Gumroad),
+//              par exemple "https://payhip.com/b/AbCd".
+//              Tant qu'il est vide, le produit s'affiche « Bientôt disponible ».
+//  Les fichiers ZIP ne sont PAS sur ce site : déposez-les sur la plateforme,
+//  qui ne les livre qu'après un paiement réussi.
 // ============================================================
 const PRODUITS = [
   {
@@ -32,7 +36,7 @@ const PRODUITS = [
       "Fonctionne sous Windows 10 et 11 (avec Edge ou Chrome)",
       "Paiement unique, sans abonnement",
     ],
-    fichier: "telechargements/TLECPRO_Installation_Windows.zip",
+    lienAchat: "",
   },
   {
     id: "maitriser-excel",
@@ -61,7 +65,7 @@ const PRODUITS = [
       "Plus de 50 exemples de formules et 16 raccourcis clavier",
       "Compatible Excel 2019, 2021 et Microsoft 365",
     ],
-    fichier: "telechargements/maitriser-excel.zip",
+    lienAchat: "",
   },
   {
     id: "photoshop-debutant",
@@ -90,7 +94,7 @@ const PRODUITS = [
       "Formats d'export pour le web, les réseaux sociaux et l'impression",
       "Pour débutants, versions récentes de Photoshop (Windows et Mac)",
     ],
-    fichier: "telechargements/photoshop-debutant.zip",
+    lienAchat: "",
   },
   {
     id: "marketing-digital",
@@ -119,7 +123,7 @@ const PRODUITS = [
       "Séquence de 3 e-mails de bienvenue",
       "Pour entrepreneurs, commerçants, indépendants et associations",
     ],
-    fichier: "telechargements/marketing-digital.zip",
+    lienAchat: "",
   },
   {
     id: "wordpress-site",
@@ -148,7 +152,7 @@ const PRODUITS = [
       "Sécurité, sauvegardes, référencement et RGPD expliqués simplement",
       "Pour débutants, aucune compétence technique requise",
     ],
-    fichier: "telechargements/wordpress-site.zip",
+    lienAchat: "",
   },
   {
     id: "bases-electricite",
@@ -178,7 +182,7 @@ const PRODUITS = [
       "Sécurité, consignation et habilitation expliquées simplement",
       "Pour débutants, apprentis, artisans et propriétaires",
     ],
-    fichier: "telechargements/bases-electricite.zip",
+    lienAchat: "",
   },
   {
     id: "manuel-electricien-332-projets",
@@ -209,7 +213,7 @@ const PRODUITS = [
       "Bordereau de prix modifiable et liste filtrable des 332 projets",
       "Fiche projet vierge et glossaire",
     ],
-    fichier: "telechargements/manuel-electricien-332-projets.zip",
+    lienAchat: "",
   },
 ];
 
