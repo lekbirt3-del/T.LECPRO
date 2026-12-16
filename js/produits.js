@@ -123,7 +123,7 @@ const PRODUITS = [
       "Séquence de 3 e-mails de bienvenue",
       "Pour entrepreneurs, commerçants, indépendants et associations",
     ],
-    lienAchat: "",
+    lienAchat: "https://payhip.com/b/uTIar",
   },
   {
     id: "wordpress-site",
